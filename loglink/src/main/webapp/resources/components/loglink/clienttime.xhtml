@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+		xmlns:composite="http://java.sun.com/jsf/composite"
+		xmlns:h="http://java.sun.com/jsf/html"
+		xmlns:p="http://primefaces.org/ui"
+		xmlns:c="http://java.sun.com/jsp/jstl/core"
+		xmlns:f="http://java.sun.com/jsf/core">
+   
+<h:head>
+  <title>Renders a component used for client time</title>       	  
+</h:head>   
+<h:body>	
+	<composite:interface componentType="clientTimeComponent">
+		<composite:attribute name="id" />
+		<composite:valueHolder name="clientTime" />				
+		<composite:attribute name="value" type="java.lang.Object" required="true" />	
+	</composite:interface>
+	
+	<composite:implementation>				
+				
+		<p:inputText id="clientTime" value = "This is client Time" >
+			<p:ajax event="change" listener="#{cc.updateValue}" update="clientTime" />
+		</p:inputText>											
+	</composite:implementation>
+</h:body>      
+</html>

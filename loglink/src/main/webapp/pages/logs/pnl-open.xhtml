@@ -1,0 +1,147 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp">
+  
+  <div class="filter-log-dropdown-container">  	
+  	<div class="dropdown element-inline filer-log-dropdown">
+	    <button class="btn btn-default dropdown-toggle" type="button" id="menucustomers" data-toggle="dropdown">
+	    	<p:outputLabel value="#{logFilterForm.selectedFilterCustomer == null?'Customer':logFilterForm.selectedFilterCustomer.customer}" />
+	    <span class="caret"></span></button>
+	    <ul class="dropdown-menu" role="menu" aria-labelledby="menucustomers">
+	      <li role="presentation">
+		      	<a role="menuitem" tabindex="-1" href="#">
+			      	<p:commandLink value="All" 
+			      				   actionListener="#{logFilterController.onSelectFilterCustomer(null)}"
+			      				   update=":frm-logs-open" /> 
+				</a>
+		   </li>	
+	      <li role="presentation" class="divider"></li>	
+	      <ui:repeat var="customer" value="#{logFilterForm.filterCustomers}">
+	      	<li role="presentation">
+	      		<a role="menuitem" tabindex="-1" href="#">
+	      			<p:commandLink value="${customer.customer}" 
+			      				   actionListener="#{logFilterController.onSelectFilterCustomer(customer)}"
+			      				   update=":frm-logs-open" />
+	      		</a>
+	      	</li>
+	      </ui:repeat>	      	    
+	    </ul>
+	  </div>
+	  <div class="dropdown element-inline filer-log-dropdown">
+	    <button class="btn btn-default dropdown-toggle" type="button" id="menucustomers" data-toggle="dropdown">
+	    	<p:outputLabel value="#{logFilterForm.selectedFilterModule == null?'Module':logFilterForm.selectedFilterModule.module}" />
+	    <span class="caret"></span></button>
+	    <ul class="dropdown-menu" role="menu" aria-labelledby="menucustomers">
+	      <li role="presentation">
+		      	<a role="menuitem" tabindex="-1" href="#">
+			      	<p:commandLink value="All" 
+			      				   actionListener="#{logFilterController.onSelectFilterModule(null)}"
+			      				   update=":frm-logs-open" /> 
+				</a>
+		   </li>	
+	      <li role="presentation" class="divider"></li>	
+	      <ui:repeat var="module" value="#{logFilterForm.filterModules}">
+	      	<li role="presentation">
+	      		<a role="menuitem" tabindex="-1" href="#">
+	      			<p:commandLink value="${module.module}" 
+			      				   actionListener="#{logFilterController.onSelectFilterModule(module)}"
+			      				   update=":frm-logs-open" />
+	      		</a>
+	      	</li>
+	      </ui:repeat>	      	    
+	    </ul>
+	  </div>	  
+	  <div class="dropdown element-inline filer-log-dropdown">
+	    <button class="btn btn-default dropdown-toggle" type="button" id="menucustomers" data-toggle="dropdown">
+	    	<p:outputLabel value="#{logFilterForm.selectedFilterType == null?'Type':logFilterForm.selectedFilterType.logType}" />
+	    <span class="caret"></span></button>
+	    <ul class="dropdown-menu" role="menu" aria-labelledby="menucustomers">
+	      <li role="presentation">
+		      	<a role="menuitem" tabindex="-1" href="#">
+			      	<p:commandLink value="All" 
+			      				   actionListener="#{logFilterController.onSelectFilterType(null)}"
+			      				   update=":frm-logs-open" /> 
+				</a>
+		   </li>	
+	      <li role="presentation" class="divider"></li>	
+	      <ui:repeat var="type" value="#{logFilterForm.filterTypes}">
+	      	<li role="presentation">
+	      		<a role="menuitem" tabindex="-1" href="#">
+	      			<p:commandLink value="${type.logType}" 
+			      				   actionListener="#{logFilterController.onSelectFilterType(type)}"
+			      				   update=":frm-logs-open" />
+	      		</a>
+	      	</li>
+	      </ui:repeat>	      	    
+	    </ul>
+	  </div>
+  </div>
+   
+  <table style="width: 100%">
+  			<tr>  				
+  				<td style="border-bottom: solid 2px #efbf41; padding-bottom: 2px">
+  					<div>  						  					
+  						<span class="element-inline">
+			   			<p:selectBooleanCheckbox itemLabel="#{logFilterController.openLogsLabel}"
+			   									 value="#{logForm.viewOpen}" >
+			   									 
+							<p:ajax listener="#{logController.refresh}" update="pnl-logs-open logs"
+									oncomplete="adjustPanelsSize();" />							   									 
+			   									 
+						</p:selectBooleanCheckbox>
+			   		</span>
+			   		<span class="element-inline">
+			   			<p:selectBooleanCheckbox itemLabel="#{logFilterController.holdLogsLabel}"
+			   									 value="#{logForm.viewHold}" >
+			   									 
+							<p:ajax listener="#{logController.refresh}" update="pnl-logs-open logs"
+									oncomplete="adjustPanelsSize();" />							   									 
+			   									 
+						</p:selectBooleanCheckbox>
+			   		</span>
+			   		
+			   		<span class="element-inline">
+			   			<p:selectBooleanCheckbox itemLabel="#{logFilterController.testLogsLabel}"
+			   									 value="#{logForm.viewTesting}" >
+			   									 
+							<p:ajax listener="#{logController.refresh}" update="pnl-logs-open logs"
+									oncomplete="adjustPanelsSize();" />						   									 
+			   									 
+						</p:selectBooleanCheckbox>
+			   		</span>
+			   		
+				   		<span class="element-inline">
+				   			<p:selectBooleanCheckbox itemLabel="#{logFilterController.closedLogsLabel}" 
+				   									 value="#{logForm.viewClosed}" rendered="false" >			   									 
+								<p:ajax listener="#{logController.refresh}" update="pnl-logs-open logs"
+										oncomplete="adjustPanelsSize();" />							   									 
+				   									 
+							</p:selectBooleanCheckbox>
+				   		</span>				   					   									   		   			
+  					</div>  			
+  				</td>
+  			</tr>  			
+  			<tr>
+  				<td style="padding-top: 2px">
+  					<div id="div-logs-list-container" class="logs-list-container">
+  						<p:outputPanel id="logs">
+	  						<ui:repeat var="log" value="#{logsDataTable.values}" varStatus="status">
+	  							<div class="log-cell-container">
+									<ui:include src="column-log-info.xhtml">
+										<ui:param name="log" value="#{log}" />
+										<ui:param name="rowIndex" value="#{status.index}" />
+										<ui:param name="op" value="open" />
+									</ui:include>												   		 											   		 														   		 						 						  
+			   		 			</div>
+			   		 			<div class="cell-separator" />
+	  						</ui:repeat>
+	  					</p:outputPanel>	  						
+  					</div>
+  				</td>
+  			</tr>
+  		</table>
+       
+</ui:composition>

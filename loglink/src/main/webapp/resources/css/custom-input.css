@@ -1,0 +1,28 @@
+.custom-input-container{
+	border: solid 1pt #f66e55!important;	
+}
+
+.btn-close{
+	background: #ff8040!important;
+	color: #FFFFFF!important;
+}
+
+.btn-clear{
+	background: #032c47!important;
+	color: #FFFFFF!important;
+}
+
+.btn-custom-input-number{
+	background: #FFF!important;
+	color: #666666!important;
+}
+
+.btn-point{
+	background: #096ab3!important;
+	color: #FFFFFF!important;
+}
+
+.btn-minus{
+	background: #ff5353!important;
+	color: #FFFFFF!important;
+}

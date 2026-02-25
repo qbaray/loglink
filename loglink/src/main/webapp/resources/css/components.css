@@ -1,0 +1,102 @@
+/* Dropdown List */
+.ui-selectonemenu-filter-container{
+	
+}
+
+.ui-selectonemenu-panel { 
+	font-size: 9pt!important;	
+}
+
+.ui-selectonemenu-panel li{
+	
+}
+
+.ui-datepicker{
+	font-size: 8pt!important;
+}
+
+/* Tab View */
+.ui-tabs{   
+     padding: 0px!important;
+     border-bottom: 0px!important;     
+}
+
+.ui-tabs-nav{     
+    background-color: #FFFFFF!important;    
+    font-size: 8pt!important;
+    color: #000000!important;
+}
+.ui-tabs-panel{    
+    padding-left: 1px!important;
+    padding-right: 1px!important;  
+    padding-top: 1px!important;  
+    padding-bottom: 1px!important;  
+    border: 0px!important;    
+    background-color: #FFFFFF!important;
+}
+
+.tabtitle{
+       
+}
+
+.tabtitle:hover{
+    
+}
+
+/* *********** Screen resize ************* */
+@media only screen and (max-width: 812px) {
+	.ui-datepicker{
+		border-radius: 1em!important;
+	    padding: 1em!important;
+	    position: fixed!important;
+	    top: 50%!important;
+	    left: 50%!important;
+	    margin-right: -50%!important;
+	    transform: translate(-50%, -50%)!important;	    		
+	    border: solid 1pt #f66e55!important;
+	    
+	    width: 60%!important;
+	    
+	    -webkit-box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75)!important;
+		-moz-box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75)!important;
+		box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75)!important;
+	}	
+		
+	.ui-datepicker table{
+		font-size: 9pt!important;	
+	}
+	
+	.ui-selectonemenu-filter-container{
+		display: none!important;
+	}	
+	.ui-selectonemenu-panel { 	 	
+	    border-radius: 1em!important;
+	    padding: 1em!important;
+	    position: fixed!important;
+	    top: 50%!important;
+	    left: 50%!important;
+	    margin-right: -50%!important;
+	    transform: translate(-50%, -50%)!important;	    		
+	    border: solid 1pt #f66e55!important;
+	    
+	    width: 80%!important;
+	    
+	    -webkit-box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75)!important;
+		-moz-box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75)!important;
+		box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75)!important;
+	}
+	
+	.ui-selectonemenu-panel li{	
+		padding-top: 8px!important;
+		padding-bottom: 8px!important;
+		font-size: 12pt!important;
+		border-radius: 0em!important;
+		border-bottom: solid 1pt #CCC!important;
+	}
+}
+
+@media only screen and (max-width: 450px) {
+	.ui-datepicker{
+		font-size: 9pt!important;
+	}
+}

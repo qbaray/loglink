@@ -1,0 +1,238 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:o="http://omnifaces.org/ui"
+	  xmlns:pe="http://primefaces.org/ui/extensions"
+	  xmlns:loglink="http://java.sun.com/jsf/composite/components/loglink">
+    <h:head>
+        <title>LogLink #{appForm.version}</title>   
+        
+        <h:outputScript library="jquery-ui" name="jquery-ui.js" />        
+                
+        <h:outputStylesheet library="bootstrap" name="css/bootstrap.min.css" />
+                             
+        <h:outputScript library="bootstrap" name="js/bootstrap.min.js" />                
+        
+        <h:outputScript library="primefaces-extensions" name="primefaces-extensions.js"/>
+                
+        <h:outputStylesheet library="css" name="theme-style.css"  />        
+        <h:outputStylesheet library="css" name="components.css"  />                
+        <h:outputStylesheet library="css" name="datatable.css"  />
+        <h:outputStylesheet library="css" name="grp-flds-datatable.css"  />
+        <h:outputStylesheet library="css" name="dialog.css"  />
+        <h:outputStylesheet library="css" name="app-messages.css"  />
+        <h:outputStylesheet library="css" name="dlg-messages.css"  />
+        <h:outputStylesheet library="css" name="app-style.css"  />
+        <h:outputStylesheet library="css" name="icons.css"  />
+        <h:outputStylesheet library="css" name="custom-input.css"  />
+        <h:outputStylesheet library="css" name="panel.css"  />
+                
+        <h:outputStylesheet library="css" name="responsive-style.css"  />
+        <h:outputStylesheet library="css" name="datatable-responsive-style.css"  />                        
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>    
+        
+        <script>
+	         $( document ).ready(function() {	        		        	
+	        	
+	        	$(window).resize(function() {	            	
+	        		setScreenWidthValue();
+	        		adjustPanelsSize();
+	            });	    
+	        	
+	        	setClientTime();
+	        	setScreenWidthValue();
+	        	adjustPanelsSize();
+	        });		
+	         
+         	function setClientTime(){
+	        	var objCliTime = document.getElementById("frm-client-time:appClientTime:clientTime");
+	        	var dt = new Date();	        	
+	        	$(objCliTime).val((dt.getMonth() + 1) + "/" + dt.getDate() + "/" + dt.getFullYear() +" " + dt.getHours() + ":" + dt.getMinutes() + ":" + dt.getSeconds());
+	        	$(objCliTime).change();
+	        }
+	        
+	        function setScreenWidthValue(){
+	        	var scWObj = document.getElementById("frmViewPort:vpWidth");
+        		$(scWObj).val($(window).width());
+        		var btn = document.getElementById("frmViewPort:btnHiddenUpdater");
+        		$(btn).click();            		        		
+	        }	        	   
+	        
+	        function adjustPanelsSize(){
+	        	if($("#div-logs-list-container").length){
+        			$("#div-logs-list-container").height($(window).height() - 210);
+        		}
+        		
+        		if($("#div-objects-list-container").length){
+        			$("#div-objects-list-container").height($(window).height() - 250);
+        		}
+        		
+        		if($("#div-notes-list-container").length){
+        			$("#div-notes-list-container").height($(window).height() - 250);
+        		}
+        		
+        		if($("#div-work-time-list-container").length){
+        			$("#div-work-time-list-container").height($(window).height() - 250);
+        		}
+        		
+        		if($("#div-log-info").length){
+        			$("#div-log-info").height($(window).height() - 270);
+        		}
+	        }
+	        
+	        function refreshPage(){
+	        	location.reload();
+	        }	        	        
+	        
+	        function resolveDialogSize(dlg, innerContainer){
+	        	var dlgObj = document.getElementById(dlg.id);	        										  
+	        	
+	        	var dlgContainer = document.getElementById(innerContainer);
+	        	
+	        	if($(dlgObj).height() > $(window).height()){
+	        		$(dlgObj).height($(window).height() - 20);	
+	        		$(dlgContainer).height($(dlgObj).height()-65);
+	        	}
+	        	
+	        	$(dlgObj).css('position','fixed');
+	        	$(dlgObj).css('top',(($(window).height() - $(dlgObj).height())/2) + "px");	        	
+	        	if(812 > $(window).width()){
+	        		$(dlgObj).width($(window).width() * 92 / 100);	        			        		
+	        	}			     	        
+	        	$(dlgObj).css('left',(($(window).width() - $(dlgObj).width())/2) + "px");
+			}	    	        	        
+	        
+	        function onAjaxStart(){
+	        	try{
+	        		if($("#ajaxstatus").length){
+	        			$("#ajaxstatus").show();
+	        		}
+	        	}catch(err){
+	        		alert(err);
+	        	}
+	        }
+	        
+	        function onAjaxStop(){
+	        	try{
+	        		if($("#ajaxstatus").length){
+	        			$("#ajaxstatus").hide();
+	        		}
+	        	}catch(err){
+	        		alert(err);
+	        	}
+	        }	  	       	    
+	        
+	        function updateNotesContainer(){
+	        	try{
+		        	if($(".log-note-container").length){		        
+		        		var paretnObj = document.getElementById("frm-logs-detail:pnl-logs-detail_header");
+			        	$(".log-note-container").width($(paretnObj).width() + 12);		  
+			        	$(".log-note-container").css("maxWidth", $(paretnObj).width() + 12);
+			        	
+			        	$(".log-note-content-container").width($(paretnObj).width() - 24);		  
+			        	$(".log-note-content-container").css("maxWidth", $(paretnObj).width() - 24);
+		        	}
+	        	}catch(err){
+	        		alert(err);
+	        	}
+	        }
+	     </script>
+                 
+    </h:head>
+    <h:body>         	
+    	<o:importConstants type="#{appController.applicationIconsPath}" var="appIcons" />
+    	<o:importConstants type="#{appController.dataTableSettingsPath}" var="dataTableSettings" />
+    	<o:importConstants type="#{appController.logStatusPath}" var="logStatus" />
+    	<o:importConstants type="#{appController.workTimeOptionPath}" var="workTimeOptionPath" />
+    	
+    	<!-- Form to control screen size changes -->
+    	<h:form id="frmViewPort" style="display: none">			
+    		<p:commandButton id="btnHiddenUpdater" value="hidden updater" process="@form" update="@form" />
+			<p:inputText id="vpWidth" value="#{sessionViewForm.screenWidth}" />			
+		</h:form>		
+		
+		<h:form id="frm-client-time" style="display: none">	
+    		<loglink:clienttime id ="appClientTime" value="#{appSession.clientTime}" />
+    	</h:form>				    	    	
+    	
+    	<div class="page-header">
+    		<div class="container-fluid">
+    			<div class="row">
+    				<div class="col-xs-12 col-sm-6">
+    					<table>
+    						<tr>
+    							<td><img src="../../resources/images/link-globe-mobile-32.png" width="24" /></td>
+    							<td><div class="app-title">LOGLINK</div></td>
+    							<td><div class="app-version">#{appForm.version}</div></td>  
+    							<td style="padding-left: 8px; font-size: 11pt;">
+   									<i class="fa fa-chevron-circle-right" aria-hidden="true" style="color: #2a2b2d"></i>
+   								</td>
+   								<td style="padding-left: 8px; padding-top: 4px!important;">
+   									<p:outputLabel value="#{pageTitle}" style="font-size:10pt; color: #2a2b2d" />
+   								</td>
+    							<td>
+    								<div id="ajaxstatus" style="display: none; padding-left: 6px">
+    									<i class="fa fa-spinner fa-spin" style="font-size: 18pt; color: #2a2b2d" />
+    								</div>
+    							</td>  							
+    						</tr>
+    					</table>    					  				
+    				</div>
+    				<div class="col-xs-12 col-sm-6" style="display: #{appController.displayedIfLogged}">
+    					<h:form id="frm-menu">
+    						<ui:include src="menu-bar.xhtml" />
+    					</h:form>
+    				</div>
+    			</div>
+    		</div>
+    	</div>
+    	
+    	<div style="padding-left: 8px; padding-right: 8px">
+        	<p:messages id="appMessages" 			    		
+			    		showDetail="true" 
+			    		showSummary="false" 
+			    		autoUpdate="true" 
+			    		closable="true" 
+			    		showIcon="false"
+			    		styleClass="appMessages" />
+		 </div> 
+    	<div class="page-content">    		
+	    	<ui:insert name="page_content">
+	    		Empty page
+	    	</ui:insert>
+    	</div>
+    	<p:ajaxStatus onstart="onAjaxStart();" onsuccess="onAjaxStop();" onerror="onAjaxStop();" />
+    	
+    	<h:form id="frmPollSession">
+	    	<p:poll listener="#{appSession.keepUserSessionAlive()}"
+	        		interval="#{session.maxInactiveInterval - 10}" />
+    	</h:form>
+    	
+    	<h:form id="frm-manage-profile">
+    		<loglink:dialog id="dlgUserProfile"
+							widgetVar="wdgDlgUserProfile" 
+							header="User Profile"
+							width="40%">
+		
+				<ui:include src="../../pages/user-profile/user-profile.xhtml" />
+		
+			</loglink:dialog>
+    	</h:form>
+    	
+    	<h:form id="frm-change-password">
+    		<loglink:dialog id="dlgChangePass"
+							widgetVar="wdgDlgChangePass" 
+							header="Change Password"
+							width="40%">
+		
+				<ui:include src="../../pages/user-profile/change-password.xhtml" />
+		
+			</loglink:dialog>
+    	</h:form>
+    	
+    </h:body>
+</html>

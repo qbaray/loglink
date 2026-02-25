@@ -1,0 +1,43 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<div class="field-container-v">
+ 		<div class="label">Object Name<span class="field-required">*</span></div>
+ 		<div class="field">
+ 			<p:inputText id="objectName" 					 						 
+	 				     required="true"
+	 					 requiredMessage="Object name is required"
+	 					 value="#{editObjectForm.objectName}" />			 										 							
+ 		</div>							 		
+ 	</div>
+ 	
+ 	<div class="field-container-v">
+ 		<div class="label">Notes<span class="field-required">*</span></div>
+ 		<div class="field">
+ 			<p:inputTextarea id="objectNotes" 					 						 
+	 						 required="false"	 						 
+	 						 value="#{editObjectForm.objectNotes}"
+	 						 style="width: 100%" />			 										 							
+ 		</div>							 		
+ 	</div>
+
+	<div class="dlg-buttons-pane">
+    	<p:commandButton value="Save" 
+        			     styleClass="button-primary"
+        				 icon="#{appIcons.OK.icon}"
+        				 actionListener="#{editObjectController.save}"
+        				 update=":frm-logs-detail"
+        				 oncomplete="if(args.paramOk){ PF('wdgDlgNewObject').hide();}" />
+		<p:commandButton value="Cancel"
+         				 immediate="true"
+         				 oncomplete="PF('wdgDlgNewObject').hide();"	 
+         				 styleClass="button-cancel"
+         				 icon="#{appIcons.CANCEL.icon}" /> 
+    </div>
+	
+</ui:composition>

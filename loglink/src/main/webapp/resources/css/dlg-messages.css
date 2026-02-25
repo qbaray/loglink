@@ -1,0 +1,20 @@
+.dlgMessages .ui-messages-error{	
+    font-size: 9pt!important;        
+    background: transparent!important;
+	color: #ff0000!important;
+	border: solid 1pt #ff0000!important;        
+}
+
+.dlgMessages .ui-messages-info{
+	font-size: 9pt!important;  
+	background: transparent!important;	
+	color: #0069c7!important;
+	border: solid 1pt #0069c7!important;  
+}
+
+.dlgMessages .ui-messages-warn{
+	font-size: 9pt!important;    
+	background: transparent!important;
+	color: #ffff00!important;
+	border: solid 1pt #ffff00!important;    
+}

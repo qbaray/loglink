@@ -1,0 +1,108 @@
+@media only screen and (max-width: 480px) {
+	.col-width-15{
+		width: 100%!important;
+	}
+	
+	.col-width-10{
+		width: 100%!important;	
+	}
+	
+	.col-width-80{
+		width: 100%!important;	
+	}
+	
+	.col-width-90{
+		width: 100%!important;
+	}
+	
+	.col-width-20{
+		width: 100%!important;	
+	}
+	
+	.col-width-30{
+		width: 100%!important;	
+	}
+	
+	.col-width-40{
+		width: 100%!important;	
+	}
+	
+	.app-datatable .row-expansion-table{
+		border: solid 1pt #f66e55!important;	
+		width: 100%;
+		display: block;
+		overflow: auto;		
+	}		
+	
+	.app-datatable .ui-datatable-data tr{
+		height: 35px!important;
+		font-size: 9pt!important;		
+	}
+	
+	.app-datatable th{
+		font-size: 9pt!important;
+	}
+	
+	.app-datatable .ui-treetable-empty-message{
+		font-size: 9pt!important;
+	}
+	
+	.app-datatable .ui-datatable-empty-message{
+		font-size: 9pt!important;
+	}
+	
+	.cell-right{
+		font-size: 9pt!important;
+	}
+	
+	.cell-default{
+		font-size: 9pt!important;
+	}
+	
+	.col-default{
+		font-size: 9pt!important;
+	}
+	
+	.col-center{
+		font-size: 9pt!important;
+	}
+	
+	.col-right{
+		font-size: 9pt!important;
+	}
+	
+	.ui-treetable-data{
+		font-size: 9pt!important;
+	}
+	
+	.cell-menuitem{
+		padding-left: 6px!important;
+		font-size: 9pt!important;
+		white-space: nowrap;
+	}
+	
+	/*Style for filter*/
+	.filter-style{
+		display:none!important; 
+		visibility:hidden!important;				
+	}
+	
+	.btn-display-table-filter{
+		display:none!important;
+	}
+	
+	.table-facet-header{
+		display:none!important;
+	}
+	
+	.label-as-badge-log-short-desc {
+	    border-radius: 1em!important;
+	    background: #d3ebc5!important;
+	    color: #666666!important;
+	    padding-top: 4px!important;
+	    padding-bottom: 4px!important;
+	    padding-left: 8px!important;
+	    padding-right: 8px!important;
+	    white-space: normal!important;
+	}	
+}

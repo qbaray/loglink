@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<system-libraries>
+    <library path="D:/glassfish4/glassfish/modules/javax.faces.jar" source="D:/glassfish4/glassfish/modules/javax.faces.jar"/>
+</system-libraries>

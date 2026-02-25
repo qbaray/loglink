@@ -1,0 +1,34 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp">
+   	
+    <div>
+    	<p:fileUpload value="#{logAttachmentForm.uploadFile}" 
+    				  mode="advanced" 
+    				  multiple="true" 
+    				  skinSimple="true" 
+    				  dragDropSupport="true"
+    				  fileUploadListener="#{logAttachmentController.uploadFiles}" 
+    				  update="@form"
+    				  oncomplete="adjustPanelsSize();" />
+    </div>
+    <div class="cell-separator" />
+    <div class="container-fluid">
+    	<div class="row">
+	    	<ui:repeat var="file" value="#{logAttachmentDataTable.values}" varStatus="status">    	
+				<div class="col-xs-12 col-sm-4 col-md-4 col-lg-5" style="padding-bottom: 4px">
+					<div>
+						<ui:include src="attch-file-display.xhtml">
+							<ui:param name="displayFileName" value="#{file.displayFileName}" />
+							<ui:param name="filename" value="#{file.fileName}" />
+							<ui:param name="filepath" value="#{file.filePath}" />
+						</ui:include>
+					</div>																	   		 											   		 														   		 						 						 
+		 		</div>	 	
+			</ui:repeat>
+		</div>
+    </div>
+</ui:composition>

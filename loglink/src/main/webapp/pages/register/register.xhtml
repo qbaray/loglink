@@ -1,0 +1,114 @@
+<ui:composition template="/WEB-INF/templates/app_template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+   
+   <ui:param name="pageTitle" value="Register" />
+        
+   <ui:define name="page_content">
+	   	<h:form id="frm-register">
+		   	<div class="centered user-register-container">
+		   		<div class="row">
+		   			<div class="col-xs-12 col-sm-6">
+		   				<div class="field-container-v">
+		   					<div class="label">First Name<span class="field-required">*</span></div>
+						 		<div class="field">
+						 			<p:inputText id="regFirstName" 					 						 
+						 						 required="true"
+						 						 value="#{registerForm.firstName}"	
+						 						 requiredMessage="First Name is required"
+						 						 style="width: 100%" />			 										 							
+						 		</div>
+		   				</div>		   				
+		   			</div>
+		   			<div class="col-xs-12 col-sm-6">
+		   				<div class="field-container-v">
+		   					<div class="label">Last Name<span class="field-required">*</span></div>
+						 		<div class="field">
+						 			<p:inputText id="regLastName" 					 						 
+						 						 required="true"
+						 						 value="#{registerForm.lastName}"	
+						 						 requiredMessage="Last Name is required"
+						 						 style="width: 100%"/>			 										 							
+						 		</div>
+		   				</div>		   				
+		   			</div>
+		   		</div>	
+		   		<div class="row">
+		   			<div class="col-xs-12 col-sm-6">
+		   				<div class="field-container-v">
+		   					<div class="label">EMail<span class="field-required">*</span></div>
+						 		<div class="field">
+						 			<p:inputText id="regEmail" 					 						 
+						 						 required="true"
+						 						 value="#{registerForm.email}"	
+						 						 requiredMessage="EMail is required"
+						 						 style="width: 100%"/>			 										 							
+						 		</div>
+		   				</div>		   				
+		   			</div>
+		   			<div class="col-xs-12 col-sm-6">
+		   				<div class="field-container-v">
+		   					<div class="label">User Name<span class="field-required">*</span></div>
+						 		<div class="field">
+						 			<p:inputText id="regUsername" 					 						 
+						 						 required="true"
+						 						 value="#{registerForm.userName}"	
+						 						 requiredMessage="User Name is required"
+						 						 style="width: 100%"/>			 										 							
+						 		</div>
+		   				</div>		   				
+		   			</div>
+		   		</div>
+		   		<div class="row">
+		   			<div class="col-xs-12 col-sm-6">
+		   				<div class="field-container-v">
+		   					<div class="label">Password<span class="field-required">*</span></div>
+						 		<div class="field">
+						 			<p:password id="regPassword" 					 						 
+						 						 required="true"
+						 						 value="#{registerForm.password}"	
+						 						 requiredMessage="Password is required"
+						 						 style="width: 100%"/>			 										 							
+						 		</div>
+		   				</div>		   				
+		   			</div>
+		   			<div class="col-xs-12 col-sm-6">
+		   				<div class="field-container-v">
+		   					<div class="label">Reenter Password<span class="field-required">*</span></div>
+						 		<div class="field">
+						 			<p:password id="regPassword2" 					 						 
+						 						 required="true"
+						 						 value="#{registerForm.password2}"	
+						 						 requiredMessage="Password is required"
+						 						 style="width: 100%"/>			 										 							
+						 		</div>
+		   				</div>		   				
+		   			</div>
+		   		</div>	  
+		   		<div class="row">
+		   			<div class="col-xs-12">
+		   				<div class="dlg-buttons-pane">
+		   					<span>
+		   						<p:commandButton value="Register"
+							 					 icon="#{appIcons.OK.icon}"		
+							 					 actionListener="#{registerController.save}"		 					
+												 styleClass="button-primary"
+												 update="@form" />
+		   					</span>		   					
+		   					
+							<span>
+								<p:button value="Cancel"
+										  outcome="login"	
+						 				  icon="#{appIcons.CANCEL.icon}"				 					
+										  styleClass="button-cancel" />
+							</span>				 											
+		   				</div>		   				
+		   			</div>
+		   		</div>   		       		       		
+		   	</div>   	   	   	
+	   	</h:form>   	   	
+   </ui:define>        
+</ui:composition>

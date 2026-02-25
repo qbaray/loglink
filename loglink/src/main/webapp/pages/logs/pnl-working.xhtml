@@ -1,0 +1,23 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp">
+       
+   	<p:outputLabel value="No working Log" style="font-size: 8pt" rendered="#{logForm.workingLog == null}"/> 	 	
+ 	
+ 	<p:outputPanel id="log-working" rendered="#{logForm.workingLog != null}">
+ 		<ui:include src="column-log-info.xhtml">
+			<ui:param name="log" value="#{logForm.workingLog}" />
+			<ui:param name="rowIndex" value="-1" />
+			<ui:param name="op" value="started" />
+		</ui:include>
+		<br />
+		<div style="padding-top: 14px" >		
+	    	<div style="border-top: solid 1pt #CCCCCC; padding-top: 8px">
+				
+			</div> 	
+		</div> 					
+	</p:outputPanel>    		 				   		 			    		 						      
+</ui:composition>

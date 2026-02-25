@@ -1,0 +1,58 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp">
+   
+   <p:outputLabel value="No Log selected for Detail"  
+   				  rendered="#{logForm.selectedLog == null}"
+   				  style="font-size: 8pt" />
+   
+   <p:outputPanel id="pnl-display-details" rendered="#{logForm.selectedLog != null}">
+   	<div style="padding-left: 12px">
+	   	<table>
+	   		<tr>
+	   			<td style="padding-right: 12px">
+	   				<div class="field-container-v">
+				 		<div class="label text-bold">Ref. Number:</div>
+				 		<div class="field">
+				 			<p:inputText value="#{logForm.selectedLog.refNumber}"/>				 					 										 						
+				 		</div>							 		
+				 	</div>
+	   			</td>   				
+	   			<td>
+	   				<div class="field-container-v">
+				 		<div class="label text-bold">Log Date:</div>
+				 		<div class="field">
+				 			<p:outputLabel value="#{logForm.selectedLog.creationDateTime}" >
+				 				<f:convertDateTime pattern="MM/dd/yyyy" />		   
+		    		 		</p:outputLabel>		 										 							
+				 		</div>							 		
+				 	</div>
+	   			</td>   			
+	   		</tr>
+	   	</table>
+	 </div>  		   
+	<div style="padding-top: 4px; border-top: solid 2pt #efbf41" />
+	   <p:tabView id="tab-details" dynamic="true" activeIndex="#{logDetailForm.tabActiveIndex}">
+	   		<p:ajax event="tabChange" listener="#{logDetailController.onTabChange}" 
+	   			    update="@this" oncomplete="updateNotesContainer();" />
+		   	<p:tab id="tabLogInfo" title="Log Info">	 
+		   		<ui:include src="tab-log-info.xhtml" />		
+		   	</p:tab>
+	   		<p:tab id="tabObjects" title="Objects">
+	   			<ui:include src="tab-log-objects.xhtml" />	   			
+	   		</p:tab>
+	   		<p:tab id="tabNotes" title="Notes">
+	   			<ui:include src="tab-log-notes.xhtml" />	   			
+	   		</p:tab>
+	   		<p:tab id="tabattachments" title="Attachments">
+	   			<ui:include src="tab-log-attachments.xhtml" />	   			
+	   		</p:tab>
+	   		<p:tab id="tabworktime" title="Work Time">
+	   			<ui:include src="tab-log-worktime.xhtml" />	   			
+	   		</p:tab>	   		
+	   </p:tabView>	   
+   </p:outputPanel>           
+</ui:composition>

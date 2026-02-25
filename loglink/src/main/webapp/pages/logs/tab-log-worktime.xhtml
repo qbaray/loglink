@@ -1,0 +1,104 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commonUI="http://java.sun.com/jsf/composite/components/ui_comp"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+   
+   <div style="padding-left: 4px; padding-top: 4px; width: 100%; padding-bottom: 4px">
+   	<table style="width: 100%">
+   		<tr>
+   			<td>
+   				<p:selectOneRadio id="rdioSelection" value="#{workTimeForm.selectedWorkTimeOption}" columns="2" styleClass="radioButton" >
+					<p:ajax event="change" update="@form" 
+							listener="#{workTimeController.refresh}" />	
+					<f:selectItem itemLabel="#{workTimeOptionPath.ALL.value}" itemValue="#{workTimeOptionPath.ALL}" />    		 			
+					<f:selectItem itemLabel="#{workTimeOptionPath.CURRENT.value}" itemValue="#{workTimeOptionPath.CURRENT}" />
+				</p:selectOneRadio>	
+   			</td>
+   			<td width="100%" align="right">
+   				<p:commandButton value="Close Work Time"
+   								 actionListener="#{workTimeController.onCloseWorkTime}"
+   								 update=":frm-logs-open :frm-log-selected :frm-logs-detail"
+   								 oncomplete="adjustPanelsSize();"   								
+   								 styleClass="button-primary" />
+   			</td>
+   		</tr>
+   	</table>		
+	</div>     	
+	<div id="div-work-time-list-container" class="work-time-list-container">
+   		<p:outputPanel id="logWorkTime">
+   			<ui:repeat var="workTime" value="#{workTimeDataTable.values}" varStatus="status">
+   				<p:outputPanel id="pnl-work-time-rcrd" styleClass="log-cell-container">
+   					<table style="width: 100%">
+						<tr>
+							<td style="border: 0px; padding-right: 2px" width="100%">
+								<div class="header-work-time-rcd">
+									<table style="width: 100%">
+										<tr>
+											<td>
+												<p:outputLabel value="#{workTime.date}">
+													<f:convertDateTime pattern="MM/dd/yyyy" />
+												</p:outputLabel>
+											</td>
+											<td width="96%" align="right">
+												<p:outputLabel value="#{workTime.timeWorked}" />
+											</td>
+											<td width="4%" align="right" style="padding-left: 4px; padding-right: 2px">
+												<p:commandLink rendered="#{workTime.hasOpenTime}"
+															   actionListener="#{workTimeController.closeByDate(workTime.date)}"
+													           update=":frm-logs-detail">
+													<h:outputText style="font-size: 11pt; color: red" styleClass="fa fa-times-circle" />	
+												</p:commandLink>
+											</td>
+										</tr>
+									</table>									
+								</div>														   		 											   		 														   		 						 						 								
+							</td>							
+						</tr>
+					</table>
+					<div style="padding-left: 8px; padding-right: 8px; padding-top: 3px">
+						<table style="width: 100%;">					
+							<ui:repeat var="workTimeDetail" value="#{workTime.listDetail}" varStatus="status2">
+								<tr>
+									<td width="20%">
+										<p:outputLabel value="#{workTimeDetail.fromTime}">
+											<f:convertDateTime pattern="HH:mm:ss" />
+										</p:outputLabel>
+									</td>								
+									<td width="20%">										
+										<p:outputLabel value="running..." rendered="#{workTimeDetail.toTime == null}" />
+										<p:outputLabel value="#{workTimeDetail.toTime}" rendered="#{workTimeDetail.toTime != null}">
+											<f:convertDateTime pattern="HH:mm:ss" />
+										</p:outputLabel>																		
+									</td>
+									<td width="40%">
+										<p:commandLink value= "#{workTimeDetail.workReason}" 	
+													   actionListener="#{workTimeController.onEditWorkReason(workTimeDetail.id)}"	
+													   update=":frm-dlg-edit-work-reason"
+													   oncomplete="PF('wdgDlgEditWorkReason').show();" />										
+									</td>
+									<td align="right" width="16%">
+										<p:outputLabel value="#{workTimeDetail.timeWorked}" />
+									</td>
+									<td width="4%" align="right" style="padding-left: 4px">
+										<p:commandLink rendered="#{workTimeDetail.toTime != null and not workTimeDetail.closed}"
+													    actionListener="#{workTimeController.onCloseById(workTimeDetail.id)}"
+													    update=":frm-logs-detail" >
+											<h:outputText style="font-size: 11pt" styleClass="fa fa-times-circle" />	
+										</p:commandLink>
+									</td>
+								</tr>
+							</ui:repeat>
+						</table>
+					</div>	
+   				</p:outputPanel>
+   				<div class="cell-separator" />   				
+   			</ui:repeat>			
+		</p:outputPanel>
+		<div style="width: 100%; text-align: right; border-top: solid 2pt #666666; padding-top: 3px">
+			<p:outputLabel value= "Total: #{workTimeForm.totalHHMMTime}" styleClass="text-bold" />
+		</div>
+	</div>	      			
+</ui:composition>

@@ -1,0 +1,108 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+        
+        <nav class="navbar navbar-default">
+		  <div class="container-fluid">
+		    <!-- Brand and toggle get grouped for better mobile display -->
+		    <div class="navbar-header">
+		      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+		        <span class="sr-only">Toggle navigation</span>
+		        <span class="icon-bar"></span>
+		        <span class="icon-bar"></span>
+		        <span class="icon-bar"></span>
+		      </button>		      		     				           		            				            					   
+		    </div>
+		
+		    <!-- Collect the nav links, forms, and other content for toggling -->
+		    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+		      <ul class="nav navbar-nav navbar-right">
+		      	<li class="dropdown">
+		          <p:link value="Home"
+		          		  outcome="home"	 
+		          		  styleClass="dropdown-toggle btn-menu-item" />		          
+		        </li>
+		      	<!-- Profile Menu -->		      		        
+		        <li class="dropdown">
+		          <a href="#" class="dropdown-toggle btn-menu-item" data-toggle="dropdown" role="button" 
+		          	 aria-haspopup="true" aria-expanded="false">Profile <span class="caret"></span></a>
+		          <ul class="dropdown-menu">
+		          	<!-- Manage Profile -->
+		            <li class="btn-menu-item-li">
+		            	<p:commandLink styleClass="btn-menu-subitem" 
+		            			value="Manage Profile"
+		            			actionListener="#{userProfileController.onManageProfile}"
+		            			oncomplete="PF('wdgDlgUserProfile').show();"
+		            			update=":frm-manage-profile" /> 
+		            </li>
+		            <!-- Change Password -->
+		            <li class="btn-menu-item-li">
+		            	<p:commandLink styleClass="btn-menu-subitem" 
+		            			value="Change Password"
+		            			oncomplete="PF('wdgDlgChangePass').show();"
+		            			update=":frm-change-password" />		            	
+		            </li>		            		                       
+		          </ul>
+		        </li>
+		        <!-- Settings Menu -->		      		        
+		        <li class="dropdown">
+		          <a href="#" class="dropdown-toggle btn-menu-item" data-toggle="dropdown" role="button" 
+		          	 aria-haspopup="true" aria-expanded="false">Settings<span class="caret"></span></a>
+		          <ul class="dropdown-menu">
+		          	<!-- Modules -->
+		            <li class="btn-menu-item-li">
+		            	<p:link styleClass="btn-menu-subitem" 
+		            			outcome="modules"
+		            			value="Modules" /> 
+		            </li>
+		            <!-- Types -->
+		            <li class="btn-menu-item-li">
+		            	<p:link styleClass="btn-menu-subitem"
+		            			outcome="log_types" 
+		            			value="Types" /> 
+		            </li>
+		            <!-- Customers -->
+		            <li class="btn-menu-item-li">
+		            	<p:link styleClass="btn-menu-subitem" 
+		            			outcome="customers"
+		            			value="Customers" /> 
+		            </li>
+		            <!-- Checkout Conditions -->
+		            <li class="btn-menu-item-li">
+		            	<p:link styleClass="btn-menu-subitem" 
+		            			outcome="checkout_conditions"
+		            			value="Checkout Conditions" /> 
+		            </li>		            		                       
+		          </ul>
+		        </li>
+		        <!-- Groups Menu -->		      		        
+		        <li class="dropdown">
+		          <a href="#" class="dropdown-toggle btn-menu-item" data-toggle="dropdown" role="button" 
+		          	 aria-haspopup="true" aria-expanded="false">Groups<span class="caret"></span></a>
+		          <ul class="dropdown-menu">
+		          	<!-- Create Group -->
+		            <li class="btn-menu-item-li">
+		            	<p:link styleClass="btn-menu-subitem" 
+		            			value="Create Group" /> 
+		            </li>
+		            <!-- Join a Group -->
+		            <li class="btn-menu-item-li">
+		            	<p:link styleClass="btn-menu-subitem" 
+		            			outcome="join_group"
+		            			value="Join a Group" /> 
+		            </li>		            		            		                       
+		          </ul>
+		        </li>
+		        <li class="dropdown">
+		          <p:commandLink value="Logout" styleClass="dropdown-toggle btn-menu-item"
+		          				 actionListener="#{loginController.logout}"
+		          				 update="@form" />		          
+		        </li>  	 		        	      		       
+		      </ul>		      
+		    </div><!-- /.navbar-collapse -->
+		  </div><!-- /.container-fluid -->
+		</nav>
+        
+</ui:composition>

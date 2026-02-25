@@ -1,0 +1,138 @@
+<ui:composition template="/WEB-INF/templates/app_template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/loglink">
+   
+   <f:metadata>			   
+   	<f:event type="preRenderView" listener="#{logController.initializeForm()}" />		    
+   </f:metadata>
+       
+   <ui:param name="pageTitle" value="Home" /> 
+        
+   <ui:define name="page_content">   
+	   	<div class="container-fluid">
+	   		<div class="row">
+	   			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 no-side-pad">
+	   				<div class="container-fluid">
+	   					<div class="row">
+	   						<div class="col-xs-12 col-sm-6 no-side-pad">
+	   							<h:form id="frm-logs-open">	
+								   <p:panel id="pnl-logs-open" header="#{logController.panelOpenTitle}">
+								   		<ui:include src="pnl-open.xhtml" />	
+								   		<f:facet name="actions">
+								   			<p:commandLink styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" 
+								   						   title="Search"
+								   						   actionListener="#{logFilterController.onSearchLog}"
+								   						   oncomplete="PF('wdgDlgSearchLog').show();"   		
+		   						 						   update=":frm-search-log">
+								   				<h:outputText styleClass="ui-icon ui-icon-search" />
+								   			</p:commandLink>
+								   			<p:commandLink styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" 
+								   						   title="New Log"
+								   						   actionListener="#{logController.onNewLog}"
+								   						   oncomplete="PF('wdgDlgNewLog').show();"   		
+		   						 						   update=":frm-dlg-log">
+								   				<h:outputText styleClass="ui-icon ui-icon-document" />
+								   			</p:commandLink>							   			
+								   		</f:facet>						   		
+								   </p:panel>
+								</h:form>
+	   						</div>
+	   						<div class="col-xs-12 col-sm-6 no-side-pad">
+	   							<h:form id="frm-log-selected">
+	   								<p:panel id="panel-log-selected" header="Selected Log"
+	   								 rendered="#{logForm.displaySelectedLogPanel}">
+	   									<ui:include src="pnl-log-selected.xhtml" />
+	   									<div style="padding-top: 12px; border-bottom: solid 2pt #efbf41" />
+	   								</p:panel>
+	   							</h:form>
+	   							<h:form id="frm-logs-working">	
+								   <p:panel id="pnl-log-working" header="Working" 
+								            toggleable="#{logForm.displaySelectedLogPanel}"
+								            collapsed="#{logForm.displaySelectedLogPanel}"
+								            styleClass="panel-icon-style" >
+								   		<ui:include src="pnl-working.xhtml" />			 		 			
+								   </p:panel>
+								</h:form>
+	   						</div>
+	   					</div>
+	   				</div>
+	   			</div>
+	   			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 no-side-pad">
+	   				<h:form id="frm-logs-detail">	
+					   <p:panel id="pnl-logs-detail" header="Detail">
+					   		<ui:include src="pnl-details.xhtml" />
+					   </p:panel>
+					</h:form>
+	   			</div>
+	   		</div>
+	   	</div>   
+	   	<h:form id="frm-dlg-object">
+	   		<loglink:dialog id="dlgNewObject"
+		                    widgetVar="wdgDlgNewObject"	    				 
+		    				header="Add Object"
+		    				width="30%">
+		    				  
+		    	<ui:include src="newobject.xhtml" />				  	    	
+		    				  
+		    </loglink:dialog>  
+	   	</h:form>
+	   		 	   	
+	   	<h:form id="frm-dlg-note">
+	   		<loglink:dialog id="dlgNewNote"
+		                    widgetVar="wdgDlgNewNote"	    				 
+		    				header="Add Note"
+		    				width="60%">
+		    				  
+		    	<ui:include src="newNote.xhtml" />				  	    	
+		    				  
+		    </loglink:dialog> 
+	   	</h:form>
+	   	
+	   	<h:form id="frm-dlg-log">
+	   		<loglink:dialog id="dlgNewLog"
+		                    widgetVar="wdgDlgNewLog"	    				 
+		    				header="Add Log"
+		    				width="80%">
+		    				  
+		    	<ui:include src="newLog.xhtml" />				  	    	
+		    				  
+		    </loglink:dialog> 
+	   	</h:form>
+	   	
+	   	<h:form id="frm-select-parent">
+	   		<loglink:dialog id="dlgSelectParentLog"
+							widgetVar="wdgDlgSelectParentLog" header="Select Parent Log"
+							width="80%">
+		
+				<ui:include src="selectparentlog.xhtml" />
+		
+			</loglink:dialog>
+	   	</h:form>
+	   	
+	   	<h:form id="frm-search-log">
+	   		<loglink:dialog id="dlgSearchLog"
+							widgetVar="wdgDlgSearchLog" 
+							header="Search Log"
+							width="80%">
+		
+				<ui:include src="search-log.xhtml " />
+		
+			</loglink:dialog>
+	   	</h:form>   	   	
+	   	
+	   	<h:form id="frm-dlg-edit-work-reason">
+	   		<loglink:dialog id="dlgEditWorkReason"
+							widgetVar="wdgDlgEditWorkReason" 
+							header="Work Reason"
+							width="30%">
+		
+				<ui:include src="edit-work-reason.xhtml " />
+		
+			</loglink:dialog>
+	   	</h:form>
+   </ui:define>     
+</ui:composition>

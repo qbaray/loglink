@@ -1,0 +1,37 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.loglink.parent</groupId>
+  <artifactId>loglinkParent</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>promrecsParent</name>
+  <url>http://maven.apache.org</url>
+
+
+<profiles>
+      <!-- DO NOT CHANGE THE *ORDER* IN WHICH THESE PROFILES ARE DEFINED! -->
+      <profile>
+         <id>deploy</id>         
+            <modules>
+				<module>loglinkCommon</module>			
+				<module>loglinkJPA</module>
+				<module>loglink</module>														
+		 </modules>
+      </profile>
+      <profile>
+         <id>default</id>
+         <activation>
+            <activeByDefault>true</activeByDefault>
+         </activation>
+			<modules>
+				<module>loglinkCommon</module>			
+				<module>loglinkJPA</module>
+				<module>loglink</module>
+         </modules>
+      </profile>
+   </profiles>
+</project>
+

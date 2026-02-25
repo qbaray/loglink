@@ -1,0 +1,22 @@
+.question-32 {        
+	background-image: url("#{resource['images/question-32.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:32px;
+        width:32px;	        
+}
+.start-log-16 {        
+	background-image: url("#{resource['images/Clock-16.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}
+
+.stop-log-16 {        
+	background-image: url("#{resource['images/clock-16-stop.png']}") !important;
+        background-position: left !important;
+        background-repeat: no-repeat;        
+        height:16px;
+        width:16px;	        
+}

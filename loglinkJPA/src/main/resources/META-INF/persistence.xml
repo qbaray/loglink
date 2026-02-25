@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1" xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+	<persistence-unit name="loglinkJPA" transaction-type="JTA">
+	    <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+	    <jta-data-source>loglinkResource222</jta-data-source>
+	    <class>com.loglinkJpa.model.jpa.AppSetting</class>
+	    <class>com.loglinkJpa.model.jpa.AuditInsert</class>
+	    <class>com.loglinkJpa.model.jpa.AuditMaster</class>
+	    <class>com.loglinkJpa.model.jpa.CheckoutCondition</class>
+	    <class>com.loglinkJpa.model.jpa.Customer</class>
+	    <class>com.loglinkJpa.model.jpa.Group</class>
+	    <class>com.loglinkJpa.model.jpa.Log</class>
+	    <class>com.loglinkJpa.model.jpa.LogNote</class>
+	    <class>com.loglinkJpa.model.jpa.LogObject</class>
+	    <class>com.loglinkJpa.model.jpa.LogType</class>
+	    <class>com.loglinkJpa.model.jpa.Module</class>
+	    <class>com.loglinkJpa.model.jpa.SequenceId</class>
+	    <class>com.loglinkJpa.model.jpa.User</class>
+	    <class>com.loglinkJpa.model.jpa.WorkLog</class>
+	    <class>com.loglinkJpa.model.jpa.abstracts.ModelAbstract</class> 	   
+		<exclude-unlisted-classes>true</exclude-unlisted-classes>
+		<properties>                   
+		    <property name="eclipselink.target-database" value="MySQL4"/>
+		    <property name="eclipselink.logging.level" value="FINE"/>   
+		    <property name="eclipselink.jpa.uppercase-column-names" value="true"/>        
+        </properties>
+	</persistence-unit>
+</persistence>

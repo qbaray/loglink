@@ -1,0 +1,26 @@
+<ui:composition template="/WEB-INF/templates/app_template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core">
+   
+   <f:metadata>			   
+   	<f:event type="preRenderView" listener="#{moduleController.initializeForm()}" />		    
+   </f:metadata> 
+   
+   <ui:param name="pageTitle" value="Modules" />
+        
+   <ui:define name="page_content">
+   	<h:form>
+   		<div class="tool-items-container">
+			<p:commandButton icon="#{appIcons.NEW.icon}"
+							 title="Add Module"	  
+							 styleClass="tool-item"/>
+			<p:commandButton icon="#{appIcons.REFRESH.icon}"
+							 title="Refresh"  
+							 styleClass="tool-item"/>
+		</div>
+   	</h:form>	   				   		   
+   </ui:define>        
+</ui:composition>

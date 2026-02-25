@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf14771502342790" configfile="/loglink/src/main/webapp/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="*" x="122" y="2098" id="pf14771503445231" outlinks="pf14771503445233 pf14771505538418 pf147736001940629 pf14788231470610 pf14788231470621 pf14788231470622 pf14788231470623 pf14788231470624 pf14788231470625 pf14788231470626 pf14788231470627" path="*"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/register/register.xhtml" x="338" y="562" id="pf14771503445235" referenceLink="//@navigationRule.0/@navigationCase.1/@toViewId|" inlinks="pf14771503445233" path="/pages/register/register.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/forgot_password/forgot_password.xhtml" x="338" y="946" id="pf14771505538419" referenceLink="//@navigationRule.0/@navigationCase.2/@toViewId|" inlinks="pf14771505538418" path="/pages/forgot_password/forgot_password.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/login/login.xhtml" x="338" y="1330" id="pf147736001940630" referenceLink="//@navigationRule.0/@navigationCase.3/@toViewId|" inlinks="pf147736001940629" path="/pages/login/login.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/staff/manage-staff.xhtml" x="338" y="1714" id="pf14788231470628" referenceLink="//@navigationRule.0/@navigationCase.4/@toViewId|" inlinks="pf14788231470610" path="/pages/staff/manage-staff.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/locations/locations.xhtml" x="338" y="2098" id="pf14788231470629" referenceLink="//@navigationRule.0/@navigationCase.5/@toViewId|" inlinks="pf14788231470621" path="/pages/locations/locations.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/modules/modules.xhtml" x="338" y="2482" id="pf147882314706210" referenceLink="//@navigationRule.0/@navigationCase.6/@toViewId|" inlinks="pf14788231470622" path="/pages/modules/modules.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/log_types/log_types.xhtml" x="338" y="2866" id="pf147882314706211" referenceLink="//@navigationRule.0/@navigationCase.7/@toViewId|" inlinks="pf14788231470623" path="/pages/log_types/log_types.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/customers/customers.xhtml" x="338" y="3250" id="pf147882314706212" referenceLink="//@navigationRule.0/@navigationCase.8/@toViewId|" inlinks="pf14788231470624" path="/pages/customers/customers.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/checkout_conditions/checkout_conditions.xhtml" x="338" y="3634" id="pf147882314706213" referenceLink="//@navigationRule.0/@navigationCase.9/@toViewId|" inlinks="pf14788231470625" path="/pages/checkout_conditions/checkout_conditions.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/groups/joingroup.xhtml" x="338" y="4018" id="pf147882314706214" referenceLink="//@navigationRule.0/@navigationCase.10/@toViewId|" inlinks="pf14788231470626" path="/pages/groups/joingroup.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="pages/logs/logs.xhtml" id="pf147882314706215" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf14788231470627" path="/pages/logs/logs.xhtml"/>
+  <links id="pf14771503445233" target="pf14771503445235" source="pf14771503445231" outcome="register" redirect="true"/>
+  <links id="pf14771505538418" target="pf14771505538419" source="pf14771503445231" outcome="forgot_password" redirect="true"/>
+  <links id="pf147736001940629" target="pf147736001940630" source="pf14771503445231" outcome="login" redirect="true"/>
+  <links id="pf14788231470610" target="pf14788231470628" source="pf14771503445231" outcome="manage-staff" redirect="true"/>
+  <links id="pf14788231470621" target="pf14788231470629" source="pf14771503445231" outcome="locations" redirect="true"/>
+  <links id="pf14788231470622" target="pf147882314706210" source="pf14771503445231" outcome="modules" redirect="true"/>
+  <links id="pf14788231470623" target="pf147882314706211" source="pf14771503445231" outcome="log_types" redirect="true"/>
+  <links id="pf14788231470624" target="pf147882314706212" source="pf14771503445231" outcome="customers" redirect="true"/>
+  <links id="pf14788231470625" target="pf147882314706213" source="pf14771503445231" outcome="checkout_conditions" redirect="true"/>
+  <links id="pf14788231470626" target="pf147882314706214" source="pf14771503445231" outcome="join_group" redirect="true"/>
+  <links id="pf14788231470627" target="pf147882314706215" source="pf14771503445231" outcome="home" redirect="true"/>
+</pageflow:Pageflow>

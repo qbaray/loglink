@@ -1,0 +1,152 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:commonUI="http://java.sun.com/jsf/composite/components/ui_comp"
+	xmlns:loglink="http://java.sun.com/jsf/composite/components/loglink"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<div id="div-log-info" class="log-info-container">
+		<div class="container-fluid">
+			<div class="row" style="padding-top: 8px">
+				<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+					<div class="field-container-v">
+						<div class="label text-bold">Customer:</div>
+						<div class="field">
+							<commonUI:selectoption id="logCustomer"
+								selectOption="#{logForm.customers}" converter="customerConverter"
+								filter="true" />
+						</div>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+					<div class="field-container-v">
+						<div class="label text-bold">Module:</div>
+						<div class="field">
+							<commonUI:selectoption id="logModule"
+								selectOption="#{logForm.modules}" converter="moduleConverter"
+								filter="true" />
+						</div>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+					<div class="field-container-v">
+						<div class="label text-bold">Type:</div>
+						<div class="field">
+							<commonUI:selectoption id="logType"
+								selectOption="#{logForm.logTypes}" converter="logTypeConverter"
+								filter="true" />
+						</div>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+					<div class="field-container-v">
+						<div class="label text-bold">Status:</div>
+						<div class="field">						
+							<commonUI:selectoption id="logStatus"
+								selectOption="#{logForm.logStatus}"
+								disabled="#{logForm.selectedLog.working}"								
+								converter="logStatusConverter" filter="false" />
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row" style="">
+				<div class="col-xs-12">
+					<p:outputPanel id="pnl-set-view-parent-log"
+						styleClass="panel-display-log-info-field">
+						<p:outputLabel value="Parent Log: " styleClass="text-bold" />
+						<span> 
+							<p:commandLink
+								rendered="#{logForm.selectedLog.parentLog == null}"
+								value="(Set Parent Log)"
+								actionListener="#{logInfoController.onSelectParentLog}"
+								oncomplete="PF('wdgDlgSelectParentLog').show();"
+								update=":frm-select-parent" style="color: #0063bf" />
+							<p:commandLink rendered="#{logForm.selectedLog.parentLog != null}"
+								id="logParent" value="#{logForm.selectedLog.parentLog.refNumber}"
+								actionListener="#{logController.loadSelectedParentDetails}"
+								update="frm-logs-detail frm-log-selected frm-logs-working"
+								style="color: #0063bf;" /> 
+								<span style="padding-left: 4px"> 									
+									<p:commandLink rendered="#{logForm.selectedLog.parentLog != null}"
+													value="(Change)"
+													actionListener="#{logInfoController.onSelectParentLog}"
+													oncomplete="PF('wdgDlgSelectParentLog').show();"
+													update=":frm-select-parent" style="color: #0063bf" />							 						
+								</span>
+						</span>
+					</p:outputPanel>
+				</div>
+			</div>
+			<div class="row" style="">
+				<div class="col-xs-12">
+					<p:outputPanel
+						rendered="#{not empty logForm.selectedLog.childrenLogs}"
+						styleClass="panel-display-log-info-field">
+						<div>
+							<p:outputLabel value="Children Logs: " styleClass="text-bold" />
+						</div>
+						<div>
+							<ui:repeat var="childLog"
+								value="#{logForm.selectedLog.childrenLogs}" varStatus="status">
+								<span style="padding-right: 3px">	
+									<p:commandLink id="childLog" value="#{childLog.refNumber}"
+										actionListener="#{logController.setTheSelectedLog(childLog)}"
+										update="frm-logs-detail frm-log-selected frm-logs-working"
+										style="color: #0063bf" />								
+								</span>		
+							</ui:repeat>
+						</div>
+					</p:outputPanel>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<div class="field-container-v">
+						<div class="label text-bold">Short Description:</div>
+						<div class="field">
+							<p:inputText value="#{logForm.selectedLog.shortDescription}"
+								style="width: 100%" />
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<div class="field-container-v">
+						<div class="label text-bold" style="width: 100%">
+							Description:	
+							<span style="padding-left: 6px">
+								<p:commandLink actionListener="#{logInfoController.toggleLogDescriptionEditorClass}"
+											   update="@form" >
+									<i class="fa fa-paragraph" aria-hidden="true"></i>									
+								</p:commandLink>
+							</span>	
+							<span style="padding-left: 6px">
+								<p:commandLink actionListener="#{logController.generateHTMLToOpen(logForm.selectedLog.descriptionContent)}"
+						   						 oncomplete="window.open('../../#{logController.resolveURLHTMLFile()}','popUpWindow','width=400,height=400')"  >
+									<i class="#{appIcons.MAXIMIZE.icon}" aria-hidden="true"></i>									
+								</p:commandLink>								
+							</span>					
+						</div>						
+						<div class="field">													
+							<p:editor id="logDescriptionEditor" widgetVar="wdgLogDescription" 
+										  value="#{logForm.selectedLog.descriptionContent}" 
+										  height="240" 											  									 
+										  styleClass="#{logForm.logDescriptionEditorClass.value}" />							
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div style="width: 100%; text-align: right">
+			<p:commandButton value="Save"
+				actionListener="#{logInfoController.save}"
+				update="frm-logs-open frm-log-selected frm-logs-working frm-logs-detail"	
+				oncomplete="adjustPanelsSize();"		
+				icon="#{appIcons.SAVE.icon}" styleClass="button-primary" />
+		</div>
+	</div>		
+</ui:composition>

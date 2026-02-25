@@ -1,0 +1,43 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commonUI="http://java.sun.com/jsf/composite/components/ui_comp"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-xs-12">
+				<div class="field-container-v">
+			 		<div class="label">Enter Work Reason<span class="field-required">*</span></div>
+			 		<div class="field">
+			 			<p:selectOneMenu id="workReasons" 
+			 							 value="#{editWorkTimeForm.selectedReason}" editable="true"
+			 							 rendered="true"
+			 							 requiredMessage="Work Reason is required"
+			 							 style="width: 100%">				           
+				            <f:selectItems value="#{editWorkTimeForm.distinctReasons}" />
+				        </p:selectOneMenu>		 										 							
+			 		</div>							 		
+			 	</div>
+			</div>	
+		</div>
+	</div>
+	
+	<div class="dlg-buttons-pane">
+    	<p:commandButton value="Save" 
+        			     styleClass="button-primary"
+        				 icon="#{appIcons.OK.icon}"
+        				 actionListener="#{workTimeController.editWorkLogReason}"
+        				 update=":frm-logs-detail"
+        				 oncomplete="if(args.paramOk){ PF('wdgDlgEditWorkReason').hide(); adjustPanelsSize();}" />
+        				
+		<p:commandButton value="Cancel"
+         				 immediate="true"
+         				 oncomplete="PF('wdgDlgEditWorkReason').hide();"         				 
+         				 styleClass="button-cancel"
+         				 icon="#{appIcons.CANCEL.icon}" /> 
+    </div>
+	
+</ui:composition>

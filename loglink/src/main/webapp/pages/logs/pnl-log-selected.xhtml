@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp">       												   		 											   		 														   		 						 						   		
+       
+	<p:outputPanel id="pnl-selected-log" rendered="#{logForm.displaySelectedLogPanel}">
+		 <ui:include src="column-log-info.xhtml">
+			<ui:param name="log" value="#{logForm.selectedLog}" />
+			<ui:param name="rowIndex" value="-1" />
+			<ui:param name="op" value="selected" />
+		</ui:include>
+		<div style="padding-top: 4px"/>    	
+    </p:outputPanel>
+    		 				   		 			    		 						      
+</ui:composition>

@@ -1,0 +1,19 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp">
+    
+    <ui:repeat var="logStatus" value="#{logController.resolveLogStatusChange(log.status)}" varStatus="status">
+    	<div class="element-inline">
+			<p:commandLink value="#{logStatus.value}" 
+						   actionListener="#{logController.changeLogStatus(log, logStatus)}"	
+						   update=":frm-logs-open :frm-logs-working :frm-logs-detail :frm-log-selected"	
+						   oncomplete="adjustPanelsSize();"
+	 					   styleClass="link_hover-no-decore 
+	 							   	   cell-default 
+	 							   	   #{'label-as-badge-'.concat(logStatus)} text-uppercase text-bold" />
+		</div>
+    </ui:repeat>            																				    
+</ui:composition>    

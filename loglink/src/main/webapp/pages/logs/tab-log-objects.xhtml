@@ -1,0 +1,69 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commonUI="http://java.sun.com/jsf/composite/components/ui_comp">
+   
+   <div style="padding-top: 8px">
+	   	<div style="width: 100%; text-align: right; padding-bottom: 6px">
+	   		<p:commandButton value="Add..." icon="#{appIcons.NEW.icon}"
+	   						 actionListener="#{editObjectController.onNewObject}"
+	   						 oncomplete="PF('wdgDlgNewObject').show();"   		
+	   						 update=":frm-dlg-object"				 
+	   						 styleClass="btn-add-rcrd" />
+	   	</div>
+	   	<div id="div-objects-list-container" class="objects-list-container">
+	   		<p:outputPanel id="logObjects">
+	   			<ui:repeat var="logObject" value="#{logObjectsDataTable.values}" varStatus="status">
+	   				<p:outputPanel id="pnl-object-rcrd" styleClass="log-cell-container">
+	   					<table>
+							<tr>
+								<td style="border: 0px; padding-right: 2px" width="100%">
+									<div class="label-object-name">
+										<p:outputLabel value="#{logObject.name}" />
+									</div>														   		 											   		 														   		 						 						 
+									<div style="padding-top: 4px">
+										<p:outputLabel value="#{logObject.notes}" />
+									</div>
+								</td>
+								<td style="border: 0px; padding-right: 2px" valign="top" width="28">
+									<div>
+										<p:commandButton icon="#{appIcons.EDIT.icon}"
+														 actionListener="#{editObjectController.onEditObject(status.index)}"
+								   						 oncomplete="PF('wdgDlgNewObject').show();"   		
+								   						 update=":frm-dlg-object"
+								   						 styleClass="button-cell-grp-table" />
+									</div>
+									<div style="padding-top: 4px">
+										<p:commandButton icon="#{appIcons.DELETE.icon}"
+													     actionListener="#{editObjectController.onDeleteObject(status.index)}"								   						    	
+								   						 update="frm-logs-detail:tab-details:tabObjects"
+														 styleClass="button-cell-grp-table" >
+										
+											<p:confirm header="Remove Object" message="Confirm remove this object?" 
+						    			   			   icon="question-32" />
+																								 
+										</p:commandButton>
+										<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+									    	<div class="dlg-buttons-pane" 
+									    		 style="text-align: center; width: 100%; padding-bottom: 4px">
+										        <p:commandButton value="Yes" type="button" 
+										        				styleClass="ui-confirmdialog-yes button-primary" 
+										        				icon="#{appIcons.OK.icon}" />
+										        <p:commandButton value="No" type="button" 
+										        				 styleClass="ui-confirmdialog-no button-cancel" 
+										        				 icon="#{appIcons.CANCEL.icon}" />
+									        </div>				 
+									    </p:confirmDialog>
+									</div>
+								</td>
+							</tr>
+						</table>
+	   				</p:outputPanel>
+	   				<div class="cell-separator" />   				
+	   			</ui:repeat>			
+			</p:outputPanel>
+		</div>		
+	</div>           			
+</ui:composition>

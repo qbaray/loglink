@@ -1,0 +1,204 @@
+<ui:composition template="/WEB-INF/templates/app_template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp">
+   
+   <f:metadata>			   
+   	<f:event type="preRenderView" listener="#{logController.initializeForm()}" />		    
+   </f:metadata>
+       
+   <ui:param name="pageTitle" value="Home" /> 
+        
+   <ui:define name="page_content">   
+   	<h:form id="frm-logs">	
+	   <div class="container-fluid">
+	   		<div class="row">
+   				<div class="col-xs-12 col-sm-12 col-md-6">
+   				<p:panel header="Logs">	   				
+   					<div class="container-fluid">
+	   					<div class="row">
+	   						<div class="col-xs-12 col-sm-3">
+			   					<div class="field-container-v">
+							 		<div class="label">View</div>
+							 		<div class="field">
+							 			<loglink:selectoption id="logsViews"						 									 
+						 								  	  selectOption="#{logForm.logsView}"
+						 								  	  filter="false" >
+				                             				 	         
+												<p:ajax event="change"
+							 							listener="#{logController.refresh}"
+							 							update="frm-logs:logs" 
+							 							oncomplete="PF('wdgLogs').filter();"/>								 					                              				 	        
+				                              				 	         
+							 			</loglink:selectoption>			 										 							
+							 		</div>							 		
+							 	</div>
+							 </div>	
+						 </div>		   					
+   					</div>
+	   				<p:dataTable id="logs"
+				 			     widgetVar="wdgLogs"
+		  		 				 value="#{logsDataTable.values}"
+		  		 				 var="log"
+		  		 				 selectionMode="single"
+		  		 				 selection="#{logsDataTable.selectedValue}"
+		  		 				 rowKey="#{log.id}"
+		  		 				 styleClass="grp-flds-datatable"		  		 				 
+		  		 				 emptyMessage="No Logs to display"
+		  		 				 scrollable="true"
+		  		 				 scrollHeight="220"
+		  		 				 rowIndexVar="rowIndex">
+		  		 				 
+						<p:ajax event="filter" ignoreAutoUpdate="true" />												
+	
+						<p:ajax event="rowSelect" 
+								listener="#{logController.onRowSelect}" 
+								update="@form" />
+						
+						<p:column >
+							<div>
+								<div class="col-element-inline">
+									<p:outputLabel value="#{log.refNumber}" 
+	    		 							   					styleClass="cell-default text-bold" />
+								</div>
+								<div class="col-element-inline">
+									<p:outputLabel value="#{log.status.value}" 
+	    		 							   					styleClass="cell-default #{'label-as-badge-'.concat(log.status)} text-uppercase text-bold" />
+								</div>
+								<div class="col-element-inline">
+									<p:outputLabel value="#{log.creationDateTime}" 
+	    		 							   styleClass="cell-default text-bold">
+	    		 						<f:convertDateTime pattern="MM/dd/yyyy" />		   
+	    		 					</p:outputLabel>
+								</div>
+								<div class="col-element-inline">
+									<p:outputLabel value="Days Open:" style="font-size: 8pt" />
+										<SPAN class="label-as-badge-warn">
+											<p:outputLabel value="#{logController.resolveDatysOpen(log.creationDateTime)}" />
+										</SPAN>
+								</div>
+								<div style="float: right">
+									<div class="col-element-inline">
+										<p:outputLabel value="#{log.customer.customer}" 
+		    		 							   				
+		    		 							   					styleClass="cell-default" />
+									</div>
+									<div class="col-element-inline">
+										<i class="fa fa-chevron-circle-right" aria-hidden="true" style="color: #2a2b2d" />
+									</div>
+									<div class="col-element-inline">
+										<p:outputLabel value="#{log.module.module}" 
+		    		 							   					styleClass="cell-default" />
+									</div>
+									<div class="col-element-inline">
+										<i class="fa fa-chevron-circle-right" aria-hidden="true" style="color: #2a2b2d" />
+									</div>
+									<div class="col-element-inline">
+										<p:outputLabel value="#{log.logType.logType}" 
+		    		 							   					styleClass="cell-default" />
+									</div>
+								</div>
+							</div>    		 				   		 			    		 				
+	  		 					<div>
+	   		 					<p:outputLabel value="#{log.shortDescription}" 
+	    		 							   styleClass="cell-default label-as-badge-log-short-desc" />
+	   		 				</div>	    		 							    		 					      		 				
+	   		 				<div>
+	   		 					<div style="float: left">
+	    		 					<p:outputLabel value="Assigned by #{log.assignedBy.fullName}" 	    		 							   				
+	    		 							   					styleClass="cell-default" />
+	   		 					</div>		   					
+	   		 					<div style="float: right">
+	   		 						<p:outputLabel value="Time Stared" 
+	   		 									   styleClass="label-as-badge-time-started"
+	   		 									   rendered="#{logController.resolveTimeStared(rowIndex)}" />
+		   		 						<span style="padding-left: 4px">
+		    		 						<p:menuButton value="" styleClass="menu-cell-buttons" >
+				    		 					<p:menuitem value="Edit Log" 
+				    		 								icon="#{appIcons.EDIT.icon}" 		    		 							
+			    		 							   		styleClass="cell-menuitem" />	    		 						    		 					    		 						   		
+										        <p:menuitem value="View Audit" icon="#{appIcons.AUDIT.icon}"
+			    		 							   		styleClass="cell-menuitem" />						        
+										    </p:menuButton>
+										</span>   
+	   		 						</div>		   						 	    		 							   					   		 						    		 						   					
+	   		 					</div>		 						   
+	   		 				</p:column>
+	 		 			</p:dataTable>	 		 		
+	   				</p:panel>
+		   			<p:panel header="Log Descriptions">	   				
+			   				<p:inputTextarea id="logDescription" 
+			   								 styleClass="text-log-description" 	   								 
+			   								 value="#{logsDataTable.selectedValue.descriptionContent}"/>		   						
+		   			</p:panel>
+	   			</div>	   		
+	   			<div class="col-xs-12 col-sm-12 col-md-6">
+		   			<p:panel header="Objects">	   				
+		   				<p:dataTable id="logObjects"
+					 			     widgetVar="wdgLogObjects"
+			  		 				 value="#{logObjectsDataTable.values}"
+			  		 				 var="logObject"
+			  		 				 selectionMode="single"
+			  		 				 selection="#{logObjectsDataTable.selectedValue}"
+			  		 				 rowKey="#{logObject.id}"
+			  		 				 styleClass="grp-flds-datatable"		  		 				 
+			  		 				 emptyMessage="No Objects to display"
+			  		 				 scrollable="true"
+			  		 				 scrollHeight="120"
+			  		 				 rowIndexVar="rowIndex">
+			  		 				 
+			  		 		<p:ajax event="filter" ignoreAutoUpdate="true" />
+			  		 		
+			  		 		<p:column >
+			  		 			<div>
+			  		 				<p:outputLabel value="#{logObject.name}" />
+			  		 			</div>
+			  		 			<div>
+			  		 				<p:outputLabel value="#{logObject.notes}" />
+			  		 			</div>
+			  		 		</p:column>
+			  		 					 
+			  		 	</p:dataTable>			  		 
+		   			</p:panel>
+		   			<p:panel header="Notes">	   				
+	   					<p:outputLabel value="Values: #{logNotesDataTable.values}" />
+		   				<p:dataTable id="logNotes"
+					 			     widgetVar="wdgLogNotes"
+			  		 				 value="#{logNotesDataTable.values}"
+			  		 				 var="logNote"
+			  		 				 selectionMode="single"
+			  		 				 selection="#{logNotesDataTable.selectedValue}"
+			  		 				 rowKey="#{logNote.id}"
+			  		 				 styleClass="grp-flds-datatable"		  		 				 
+			  		 				 emptyMessage="No Notes to display"
+			  		 				 scrollable="true"
+			  		 				 scrollHeight="120"
+			  		 				 rowIndexVar="rowIndex">
+			  		 				 
+			  		 		<p:ajax event="filter" ignoreAutoUpdate="true" />
+			  		 		
+			  		 		<p:column >
+			  		 			<div>
+			  		 				<p:outputLabel value="#{logNote.creationDateTime}">
+			  		 					
+			  		 				</p:outputLabel>
+			  		 			</div>
+			  		 			<div>
+			  		 				<p:outputLabel value="#{logNote.noteContent}" />
+			  		 			</div>
+			  		 		</p:column>
+			  		 					 
+			  		 	</p:dataTable>			  		
+		   			</p:panel>
+		   			<p:panel header="Documents"></p:panel>
+		   			<p:panel header="Images"></p:panel>
+	   			</div>
+	   		</div>
+	   	</div>	   
+	  </h:form> 
+   </ui:define>     
+
+</ui:composition>

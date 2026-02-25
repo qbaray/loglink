@@ -1,0 +1,56 @@
+/*Data Table class*/
+.grp-flds-datatable{
+	background: #FFFFFF!important;
+	background-color: #FFFFFF!important;
+	border-radius: 4px 4px 4px 4px!important;
+    -moz-border-radius: 4px 4px 4px 9px!important;
+    -webkit-border-radius: 4px 4px 4px 4px!important;
+    width: auto!important;
+}
+
+/*Data Table header*/
+.grp-flds-datatable th{	
+	background: #cc9606!important;
+	color: #333333!important;	
+	border: 0px!important;	
+	border-radius: 0px 0px 0px 0px!important;
+    -moz-border-radius: 0px 0px 0px 0px!important;
+    -webkit-border-radius: 0px 0px 0px 0px!important;
+	padding-top: 8px!important;
+	padding-bottom: 8px!important;
+	font-size: 8pt!important;
+}
+
+.grp-flds-datatable .ui-datatable tr{
+	border: 0px!important;
+	white-space: nowrap;
+	font-size: 7pt!important;		
+}
+
+.grp-flds-datatable .ui-treetable-empty-message{
+	font-size: 8pt!important;
+}
+
+.grp-flds-datatable .ui-datatable-empty-message{
+	font-size: 8pt!important;
+}
+
+.grp-flds-datatable .ui-datatable tr.ui-state-highlight {	
+	background: #FFFFFF!important;	
+	border: 0px!important;
+	color: #666666!important;
+}
+
+.grp-flds-datatable .ui-datatable-scrollable-theadclone th.ui-state-default{
+	display: none!important;
+}
+
+.grp-flds-datatable .col-element-inline{
+	float: left;
+	display: inline;
+	padding-right: 12px;
+}
+
+.ui-datatable-scrollable-header{
+	height: 0px!important;
+}

@@ -1,0 +1,25 @@
+.ui-dialog{
+	border: solid 1pt #032c47!important;
+}
+
+.ui-dialog-title{
+	font-size: 14pt!important; 
+	color: #28a4c9!important;
+	font-weight: bold!important;
+}
+
+.ui-dialog-titlebar{    
+    padding-top: 6px!important;
+    padding-bottom: 6px!important;
+    background: #FFFFFF!important;
+    color: #FFFFFF !important;
+}
+
+.ui-dialog-titlebar-icon{
+	margin-top: 2px!important;
+}
+
+
+.ui-dialog-titlebar-icon .ui-dialog-titlebar-close {
+    color: #FFFFFF !important;
+}

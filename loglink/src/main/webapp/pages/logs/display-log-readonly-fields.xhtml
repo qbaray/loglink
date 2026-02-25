@@ -1,0 +1,79 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+   
+	<div class="container-fluid">	
+	   	<div class="row" style="padding-top: 8px">	
+	   		<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+	   			<div class="field-container-v">
+			 		<div class="label text-bold">Customer:</div>
+			 		<div class="field">
+			 			<div class="panel-display-log-info-field">
+			 				<p:outputLabel value="#{theLog.customer.customer}" />
+			 			</div>                             				 	         													 					                              				 	                                     				 	         			 			 										 						
+			 		</div>							 		
+			 	</div>
+	   		</div>
+	   		<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+	   			<div class="field-container-v">
+			 		<div class="label text-bold">Module:</div>
+			 		<div class="field">
+			 			<div class="panel-display-log-info-field">
+			 				<p:outputLabel value="#{theLog.module.module}" />
+			 			</div>                             				 	         													 					                              				 	                                     				 	         			 			 										 						
+			 		</div>							 		
+			 	</div>
+	   		</div>
+	   		<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+	   			<div class="field-container-v">
+			 		<div class="label text-bold">Type:</div>
+			 		<div class="field">
+			 			<div class="panel-display-log-info-field">
+			 				<p:outputLabel value="#{theLog.logType.logType}" />
+			 			</div>                             				 	         													 					                              				 	                                     				 	         			 			 										 						
+			 		</div>							 		
+			 	</div>
+	   		</div>
+	   		<div class="col-xs-6 col-sm-4 col-md-4 col-lg-3">
+	   			<div class="field-container-v">
+			 		<div class="label text-bold">Status:</div>
+			 		<div class="field">
+			 			<div class="panel-display-log-info-field">
+			 				<p:outputLabel value="#{theLog.status.value}" />
+			 			</div>                             				 	         													 					                              				 	                                     				 	         			 			 										 						
+			 		</div>							 		
+			 	</div>
+	   		</div>
+	   	</div>	   		   		   	
+	   	<div class="row">
+	   		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+	   			<div class="field-container-v">
+			 		<div class="label text-bold">Short Description:</div>
+			 		<div class="field">
+			 			<div class="panel-display-log-info-field">
+			 				<p:outputLabel value="#{theLog.shortDescription}" />
+			 			</div>                             				 	         													 					                              				 	                                     				 	         			 			 										 						
+			 		</div>							 		
+			 	</div>
+	   		</div>
+	   	</div>
+	   	<div class="row">
+	   		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+	   			<div class="field-container-v">
+			 		<div class="label text-bold">Description:</div>
+			 		<div class="field">
+			 			<div class="panel-display-log-info-field">
+			 				<h:inputTextarea value="#{theLog.descriptionContent}" readonly="true"
+			 								 rows="6"
+			 								 style="width: 100%; background: transparent; border: 0px" />			 				
+			 			</div>                             				 	         													 					                              				 	                                     				 	         			 			 										 						
+			 		</div>							 		
+			 	</div>
+	   		</div>
+	   	</div>
+	   </div>   	              
+</ui:composition>

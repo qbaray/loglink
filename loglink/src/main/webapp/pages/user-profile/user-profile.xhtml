@@ -1,0 +1,85 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"    
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+    
+    <div class="container-fluid">
+   		<div class="row">
+   			<div class="col-xs-12 col-sm-6">
+   				<div class="field-container-v">
+   					<div class="label">First Name<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<p:inputText id="regFirstName" 					 						 
+				 						 required="true"
+				 						 value="#{userProfileForm.firstName}"	
+				 						 requiredMessage="First Name is required"
+				 						 style="width: 100%" />			 										 							
+				 		</div>
+   				</div>		   				
+   			</div>
+   			<div class="col-xs-12 col-sm-6">
+   				<div class="field-container-v">
+   					<div class="label">Last Name<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<p:inputText id="regLastName" 					 						 
+				 						 required="true"
+				 						 value="#{userProfileForm.lastName}"	
+				 						 requiredMessage="Last Name is required"
+				 						 style="width: 100%"/>			 										 							
+				 		</div>
+   				</div>		   				
+   			</div>
+   		</div>	
+   		<div class="row">
+   			<div class="col-xs-12 col-sm-6">
+   				<div class="field-container-v">
+   					<div class="label">EMail<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<p:inputText id="regEmail" 					 						 
+				 						 required="true"
+				 						 value="#{userProfileForm.email}"	
+				 						 requiredMessage="EMail is required"
+				 						 style="width: 100%"/>			 										 							
+				 		</div>
+   				</div>		   				
+   			</div>
+   			<div class="col-xs-12 col-sm-6">
+   				<div class="field-container-v">
+   					<div class="label">User Name<span class="field-required">*</span></div>
+				 		<div class="field">
+				 			<p:inputText id="regUsername" 					 						 
+				 						 required="true"
+				 						 value="#{userProfileForm.userName}"	
+				 						 requiredMessage="User Name is required"
+				 						 style="width: 100%"/>			 										 							
+				 		</div>
+   				</div>		   				
+   			</div>
+   		</div>   			  
+   		<div class="row">
+   			<div class="col-xs-12">
+   				<div class="dlg-buttons-pane">
+   					<span>
+   						<p:commandButton value="Save"
+					 					 icon="#{appIcons.OK.icon}"		
+					 					 actionListener="#{userProfileController.save}"		 					
+										 styleClass="button-primary"
+										 oncomplete="if(args.paramOk){ PF('wdgDlgUserProfile').hide();}"
+										 update=":frm-manage-profile" />
+   					</span>		   					
+   					
+					<span>
+						<p:commandButton value="Cancel"
+					 					 icon="#{appIcons.CANCEL.icon}"		
+					 					 styleClass="button-cancel"
+					 					 immediate="true"
+										 oncomplete="PF('wdgDlgUserProfile').hide();" />						
+					</span>				 											
+   				</div>		   				
+   			</div>
+   		</div>   		       		       		
+   	</div>
+    								    		 					      		 					      
+</ui:composition>

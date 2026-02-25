@@ -1,0 +1,23 @@
+@media only screen and (max-width: 1250px) {
+	.user-login-container{	
+		width: 40%;
+	}
+}
+
+@media only screen and (max-width: 950px) {
+	.user-login-container{	
+		width: 50%;
+	}
+}
+
+@media only screen and (max-width: 650px) {
+	.user-login-container{	
+		width: 70%;
+	}
+}
+
+@media only screen and (max-width: 450px) {		
+	.ui-datepicker{
+		font-size: 9pt!important;
+	}
+}

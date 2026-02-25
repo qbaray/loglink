@@ -1,0 +1,77 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:commonUI="http://java.sun.com/jsf/composite/components/ui_comp">
+   
+   <div style="padding-top: 8px">
+	   	<div style="width: 100%; text-align: right; padding-bottom: 6px">
+	   		<p:commandButton value="Add..." icon="#{appIcons.NEW.icon}"
+	   						 actionListener="#{editNoteController.onNewNote}"
+	   						 oncomplete="PF('wdgDlgNewNote').show();"   		
+	   						 update=":frm-dlg-note"				 
+	   						 styleClass="btn-add-rcrd" />
+	   	</div>
+	   	<div id="div-notes-list-container" class="notes-list-container">
+	   		<p:outputPanel id="logNotes">
+	   			<ui:repeat var="logNote" value="#{logNotesDataTable.values}" varStatus="status">
+	   				<p:outputPanel id="pnl-note-rcrd" class="log-note-container" >
+	   					<table>
+							<tr>
+								<td style="border: 0px; padding-right: 2px" width="100%" valign="top">
+									<div class="label-note-date">
+										<p:outputLabel value="#{logNote.creationDateTime}" >
+											<f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+										</p:outputLabel>
+									</div>													   		 											   		 														   		 						 						
+									<div class="log-note-content-container">
+										<p:outputLabel value="#{logNote.noteContent}" escape="false" />
+									</div>
+								</td>
+								<td style="border: 0px; padding-right: 2px" valign="top" width="28">
+									<div>
+										<p:commandButton icon="#{appIcons.EDIT.icon}"
+														 actionListener="#{editNoteController.onEditNote(status.index)}"
+								   						 oncomplete="PF('wdgDlgNewNote').show();"   		
+								   						 update=":frm-dlg-note"
+								   						 styleClass="button-cell-grp-table" />
+									</div>
+									<div style="padding-top: 4px">
+										<p:commandButton icon="#{appIcons.MAXIMIZE.icon}"
+														 actionListener="#{logController.generateHTMLToOpen(logNote.noteContent)}"
+								   						 oncomplete="window.open('../../#{logController.resolveURLHTMLFile()}','popUpWindow','width=400,height=400')" 								   						
+								   						 styleClass="button-cell-grp-table" />
+									</div>
+									<div style="padding-top: 4px">
+										<p:commandButton icon="#{appIcons.DELETE.icon}"
+													     actionListener="#{editNoteController.onDeleteNote(status.index)}"								   						    	
+								   						 update="frm-logs-detail:tab-details:tabNotes"
+														 styleClass="button-cell-grp-table" >
+										
+											<p:confirm header="Remove Note" message="Confirm remove this Note?" 
+						    			   			   icon="question-32" />
+																								 
+										</p:commandButton>
+										<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+									    	<div class="dlg-buttons-pane" 
+									    		 style="text-align: center; width: 100%; padding-bottom: 4px">
+										        <p:commandButton value="Yes" type="button" 
+										        				styleClass="ui-confirmdialog-yes button-primary" 
+										        				icon="#{appIcons.OK.icon}" />
+										        <p:commandButton value="No" type="button" 
+										        				 styleClass="ui-confirmdialog-no button-cancel" 
+										        				 icon="#{appIcons.CANCEL.icon}" />
+									        </div>				 
+									    </p:confirmDialog>
+									</div>
+								</td>
+							</tr>
+						</table>
+	   				</p:outputPanel>
+	   				<div class="cell-separator" />   				
+	   			</ui:repeat>			
+			</p:outputPanel>
+		</div>		
+	</div>           		
+</ui:composition>

@@ -1,0 +1,296 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+		xmlns:composite="http://java.sun.com/jsf/composite"
+		xmlns:h="http://java.sun.com/jsf/html"
+		xmlns:p="http://primefaces.org/ui"
+		xmlns:c="http://java.sun.com/jsp/jstl/core"
+		xmlns:f="http://java.sun.com/jsf/core">
+   
+<h:head>
+  <title>Renders a component used for input text.[Desktop and Mobile views]</title>       	  
+</h:head>   
+<h:body>	
+	<composite:interface componentType="inputTextComponent">
+		<composite:attribute name="id" />
+		<composite:valueHolder name="inputText" />
+		<composite:attribute name="value" type="java.lang.Object" required="true" />
+		<composite:attribute name="disabled" type="java.lang.Boolean" required="false" default="false" />
+		<composite:attribute name="required" type="java.lang.Boolean" required="false" default="false" />
+		<composite:attribute name="requiredMessage" type="java.lang.String" required="false" default="A value is required" />
+		<composite:attribute name="onlyNumbers" type="java.lang.Boolean" required="false" default="false" />			
+		<composite:attribute name="allowNegative" type="java.lang.Boolean" required="false" default="false" />
+		<composite:attribute name="decimals" type="java.lang.Integer" required="false" default="2" />
+		<composite:attribute name="numberType" type="java.lang.String" required="false" default="number" />
+		<composite:attribute name="width" type="java.lang.String" required="false" default="100%" />
+		
+		<composite:clientBehavior name="change" targets="inputText" event="change" />	
+	</composite:interface>
+	
+	<composite:implementation>				
+		<script>
+			function setValue(v, cid){							
+				var inputInPanel = document.getElementById(cid + ':inputTextInPanel');
+				var theInput = document.getElementById(cid + ':inputText');
+				$(inputInPanel).val($(inputInPanel).val() + v);	
+				$(theInput).val($(inputInPanel).val());				
+			}
+			
+			function onPanelClose(cid){
+				var thePanel = document.getElementById(cid + ':inputTextPanel');
+				$(thePanel).hide();
+			}
+			
+			function onPanelShow(cid){		
+				try{
+					var thePanel = document.getElementById(cid + ':inputTextPanel');
+					var inputInPanel = document.getElementById(cid + ':inputTextInPanel');
+					var theInput = document.getElementById(cid + ':inputText');																											
+					
+					$(inputInPanel).val($(theInput).val());				
+					
+					/*$(thePanel).dialog( {modal: true,
+						    			zindex: 9999999 });*/
+					
+					$(thePanel).show();	
+					
+					$(thePanel).css({postion: "absolute", width: ($(window).width()*70/100) + "px"});	    			
+						    			
+					$(thePanel).offset({ top: (($(window).height() - $(thePanel).height())/2), 
+										 left: (($(window).width() - $(thePanel).width())/2) });										
+					
+				}catch(e){
+					alert(e);
+				}
+			}
+			
+			function clearInput(cid){
+				var inputInPanel = document.getElementById(cid + ':inputTextInPanel');
+				var theInput = document.getElementById(cid + ':inputText');
+				$(inputInPanel).val("");	
+				$(theInput).val($(inputInPanel).val());
+			}		
+						
+			function getValue(cid){
+				var theInput = document.getElementById(cid + ':inputText');
+				return $(theInput).val();
+			}
+			
+		</script>			
+		<c:if test="#{cc.attrs.onlyNumbers}">
+			<c:if test="#{cc.mobileView}">
+				<p:inputText id="inputText" value="#{cc.attrs.value}"
+							 widgetVar="wdg_inputText_#{cc.id}"	
+							 disabled="#{cc.attrs.disabled}" 								
+							 required="#{cc.attrs.required}"
+							 requiredMessage="#{cc.attrs.requiredMessage}" 
+							 onclick="onPanelShow('#{cc.clientId}')"						     
+							 readonly="true"
+							 style="width: #{cc.attrs.width}" >
+							 
+					<f:convertNumber maxFractionDigits="#{cc.attrs.decimals}" />	
+					
+					<composite:insertChildren /> 		 
+				</p:inputText>
+				<div id="#{cc.clientId}:inputTextPanel" 				     		
+					 style="display: none; 					 		
+					 		border: solid 1pt #CCC;					 		
+					 		padding-left: 4px;
+					 		padding-right: 4px;
+					 		padding-top: 4px;
+					 		padding-bottom: 4px;					 		
+					 		-webkit-box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75);
+							-moz-box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75);
+							box-shadow: -5px 3px 92px -6px rgba(0,0,0,0.75);
+							border-radius: 4px 4px 4px 4px;
+    						-moz-border-radius: 4px 4px 4px 4px;
+    						-webkit-border-radius: 4px 4px 4px 4px;
+    						background: #FFFFFF;
+					 		background-color: #FFFFFF;
+    						z-index: 9999999!important;
+    						width: 70%;
+    						position: absolute;"							
+					 class="custom-input-container">
+					 
+					<p:inputText id="inputTextInPanel" 		
+							     value="#{cc.attrs.value}"						 
+								 widgetVar="wdg_inputTextInPanel_#{cc.id}" 
+								 readonly="true"								  
+								 style="border: solid 1pt #CCC; color: #666; width: 100%">
+						<f:convertNumber maxFractionDigits="#{cc.attrs.decimals}" />			 
+					</p:inputText>						
+					<div style="width: 100%; padding-top: 4px; padding-bottom: 4px;">
+						<table style="width: 100%; border: 0px!important" border="0">
+							<tr style="border: 0px!important">
+								<td align="left" style="border: 0px!important">
+									<p:commandButton value="Clear" 							
+													 type="button"	
+													 onclick="clearInput('#{cc.clientId}')"
+										 			 style="font-size: 10pt!important"					 												
+													 styleClass="btn-custom-input btn-clear" />
+								</td>
+								<td align="right" style="border: 0px!important">
+									<p:commandButton value="Close"
+													 immediate="true"
+													 style="font-size: 10pt!important" 								
+													 styleClass="btn-custom-input btn-close" 
+													 actionListener="#{cc.beforeClose}"
+													 update="inputText inputTextInPanel"
+													 oncomplete="onPanelClose('#{cc.clientId}')" />
+								</td>
+							</tr>
+						</table>	
+					</div>		
+					<div style="border-top: solid 2pt #CCCCCC; padding-top: 2px; padding-bottom: 2px" />			
+					<table class="panel-btn-input" style="border: 0px!important; width: 100%">
+						<tr style="border: 0px!important">
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="7"
+											     type="button"		
+											     onclick="setValue('7','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-7" />	
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="8"
+											     type="button"		
+											     onclick="setValue('8','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-8" />
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="9"
+											     type="button"		
+											     onclick="setValue('9','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-9" />
+							</td>
+						</tr>
+						<tr style="border: 0px!important">
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="4"
+											     type="button"		
+											     onclick="setValue('4','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-4" />
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="5"
+											     type="button"		
+											     onclick="setValue('5','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-5" />
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="6"
+											     type="button"		
+											     onclick="setValue('6','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-6" />
+							</td>
+						</tr>
+						<tr style="border: 0px!important">
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="1"
+											     type="button"		
+											     onclick="setValue('1','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-1" />
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="2"
+											     type="button"		
+											     onclick="setValue('2','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-2" />
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="3"
+											     type="button"		
+											     onclick="setValue('3','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-3" />	
+							</td>
+						</tr>
+						<tr style="border: 0px!important">
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="0"
+											     type="button"		
+											     onclick="setValue('0','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-0" />
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="."
+											     type="button"		
+											     onclick="setValue('.','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-point" />
+							</td>
+							<td style="border: 0px!important; padding-left: 2px; padding-right: 2px;">
+								<p:commandButton value="-"
+												 rendered="#{cc.attrs.allowNegative}"
+											     type="button"		
+											     onclick="setValue('-','#{cc.clientId}')"
+												 style="font-size: 12pt!important;	
+														width: 100%!important;
+														height: 46px!important;" 																		
+												 styleClass="btn-custom-input btn-custom-input-number btn-minus" />
+							</td>
+						</tr>
+					</table>							
+				</div>	
+			</c:if>
+			<c:if test="#{not cc.mobileView}">
+				<p:inputText id="inputText" 
+							 value="#{cc.attrs.value}"
+							 widgetVar="wdg_inputText_#{cc.id}"							
+							 disabled="#{cc.attrs.disabled}"
+							 required="#{cc.attrs.required}"
+							 requiredMessage="#{cc.attrs.requiredMessage}"
+							 style="width: #{cc.attrs.width}" >
+							 
+					<f:convertNumber type="#{cc.attrs.numberType}" maxFractionDigits="#{cc.attrs.decimals}" />
+					
+					<composite:insertChildren /> 			 
+				</p:inputText>
+			</c:if>
+		</c:if>
+		<c:if test="#{not cc.attrs.onlyNumbers}">
+			<p:inputText id="inputText" 
+			             value="#{cc.attrs.value}"
+						 widgetVar="wdg_inputText_#{cc.id}"
+						 disabled="#{cc.attrs.disabled}" 								
+						 required="#{cc.attrs.required}"
+						 requiredMessage="#{cc.attrs.requiredMessage}"
+						 style="width: #{cc.attrs.width}" >
+				
+				<composite:insertChildren /> 			 
+						 
+			</p:inputText>
+		</c:if>										
+	</composite:implementation>
+</h:body>      
+</html>

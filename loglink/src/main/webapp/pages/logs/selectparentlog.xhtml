@@ -1,0 +1,32 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:loglink="http://java.sun.com/jsf/composite/components/ui_comp"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:include src="logs-filter-datatable.xhtml" />
+    
+    <div class="dlg-buttons-pane">
+    	<div style="float: left">
+    		<p:commandButton value="None" 
+	        			     styleClass="button-delete-row"
+	        				 icon="fa fa-ban"
+	        				 actionListener="#{logInfoController.removeParentLog}"
+	        				 update="#{p:component('pnl-set-view-parent-log')}"
+	        				 oncomplete="if(args.paramOk){ PF('wdgDlgSelectParentLog').hide();}" />
+    	</div>
+    	<p:commandButton value="Select" 
+        			     styleClass="button-primary"
+        				 icon="#{appIcons.OK.icon}"
+        				 actionListener="#{logInfoController.setNewParentLog}"
+        				 update="#{p:component('pnl-set-view-parent-log')}"
+        				 oncomplete="if(args.paramOk){ PF('wdgDlgSelectParentLog').hide();}" />
+		<p:commandButton value="Cancel"
+         				 immediate="true"
+         				 oncomplete="PF('wdgDlgSelectParentLog').hide();"	 
+         				 styleClass="button-cancel"
+         				 icon="#{appIcons.CANCEL.icon}" /> 
+    </div>
+</ui:composition>

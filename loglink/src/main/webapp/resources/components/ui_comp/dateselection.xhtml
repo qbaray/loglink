@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+		xmlns:composite="http://java.sun.com/jsf/composite"
+		xmlns:h="http://java.sun.com/jsf/html"
+		xmlns:p="http://primefaces.org/ui"
+		xmlns:c="http://java.sun.com/jsp/jstl/core"
+		xmlns:f="http://java.sun.com/jsf/core">
+      
+<h:head>
+    <title>Renders a component used for date selection.[Desktop and Mobile views]</title>              	    
+</h:head>      
+<h:body>
+	<composite:interface>
+		<composite:attribute name="id" />
+		<composite:valueHolder name="dateSelect" />
+		<composite:attribute name="value" type="java.util.Date" required="true" />
+		<composite:attribute name="format" type="java.lang.String" required="false" default="MM/dd/yyyy" />		
+		<composite:attribute name="disabled" type="java.lang.Boolean" required="false" default="false" />
+		<composite:attribute name="required" type="java.lang.Boolean" required="false" default="false" />
+		<composite:attribute name="requiredMessage" type="java.lang.String" required="false" default="A value is required" />
+		<composite:attribute name="width" type="java.lang.String" required="false" default="100%" />
+		<composite:attribute name="navigator" type="java.lang.Boolean" required="false" default="false" />
+		<composite:attribute name="yearsRangeBack" type="java.lang.String" required="false" default="10" />
+		<composite:attribute name="yearsRangeForward" type="java.lang.String" required="false" default="10" />
+		
+		
+		<composite:clientBehavior name="change" targets="dateSelect" event="change" />	
+		<composite:clientBehavior name="dateSelect" targets="dateSelect" event="dateSelect" />
+	</composite:interface>
+	
+	<composite:implementation>
+		<p:calendar id="dateSelect" value="#{cc.attrs.value}" pattern="#{cc.attrs.format}"
+					disabled="#{cc.attrs.disabled}" readonlyInput="#{componentController.mobileView}"
+					required="#{cc.attrs.required}"
+					requiredMessage="#{cc.attrs.requiredMessage}"
+					style="width: #{cc.attrs.width}"
+					navigator="#{cc.attrs.navigator}"
+					yearRange="c-#{cc.attrs.yearsRangeBack}:c+#{cc.attrs.yearsRangeForward}" >
+			<composite:insertChildren />
+		</p:calendar>						
+	</composite:implementation>
+</h:body>            
+</html>
